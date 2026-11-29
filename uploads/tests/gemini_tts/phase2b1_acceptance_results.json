@@ -1,0 +1,6 @@
+{
+  "test_a": {
+    "status": "BLOCKED",
+    "code": "MISSING_PROJECT_CONFIGURATION"
+  }
+}

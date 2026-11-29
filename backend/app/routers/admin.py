@@ -1115,7 +1115,12 @@ def serialize_video_render(v: Video, db: Optional[Session] = None) -> VideoRende
         status=v.status or "REVIEW",
         script_status=v.script_status,
         tts_engine=v.tts_engine,
-        tts_provider="ElevenLabs" if "elevenlabs" in (v.tts_engine or "").lower() else ("Neural TTS" if "neural" in (v.tts_engine or "").lower() else "Local Fallback"),
+        tts_provider=(
+            "Gemini TTS" if "gemini" in (v.tts_engine or "").lower()
+            else "ElevenLabs" if "elevenlabs" in (v.tts_engine or "").lower()
+            else "Neural TTS" if "neural" in (v.tts_engine or "").lower()
+            else "Local Fallback"
+        ),
         voice_quality="NEURAL" if any(k in (v.tts_engine or "").lower() for k in ["elevenlabs", "neural"]) else "FALLBACK",
         audio_quality="PASS" if (v.actual_duration_seconds or 0) > 0 else "PENDING",
         speaking_rate=f"{settings.narration_words_per_minute} WPM",

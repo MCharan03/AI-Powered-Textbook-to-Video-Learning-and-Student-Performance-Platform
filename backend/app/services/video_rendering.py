@@ -20,6 +20,7 @@ import wave
 import struct
 import shutil
 import hashlib
+import inspect
 import asyncio
 import tempfile
 import subprocess
@@ -77,7 +78,8 @@ class TTSResult:
         format: str = "wav",
         engine: str = "deterministic",
         voice: str = "default",
-        is_development: bool = True
+        is_development: bool = True,
+        metadata: Optional[Dict[str, Any]] = None
     ):
         self.audio_bytes = audio_bytes
         self.duration_seconds = duration_seconds
@@ -85,6 +87,8 @@ class TTSResult:
         self.engine = engine
         self.voice = voice
         self.is_development = is_development
+        # Non-sensitive generation metadata (model, timestamp, rate, speakers).
+        self.metadata = metadata or {}
 
 
 class TTSProviderUnavailableError(Exception):
@@ -265,7 +269,8 @@ class TTSAudioCache:
                     format="wav",
                     engine=meta["engine"],
                     voice=meta["voice"],
-                    is_development=meta.get("is_development", False)
+                    is_development=meta.get("is_development", False),
+                    metadata=meta.get("metadata") or {}
                 )
             except Exception:
                 return None
@@ -277,6 +282,10 @@ class TTSAudioCache:
             wav_file = os.path.join(self.cache_dir, f"{key}.wav")
             with open(wav_file, "wb") as wf:
                 wf.write(result.audio_bytes)
+            metadata = dict(result.metadata or {})
+            metadata.setdefault("model", model)
+            metadata.setdefault("language", language)
+            metadata.setdefault("generated_at", utcnow().isoformat())
             with open(meta_file, "w") as mf:
                 json.dump({
                     "duration_seconds": result.duration_seconds,
@@ -284,7 +293,10 @@ class TTSAudioCache:
                     "voice": result.voice,
                     "model": model,
                     "language": language,
-                    "is_development": result.is_development
+                    "sample_rate": 44100,
+                    "channels": 1,
+                    "is_development": result.is_development,
+                    "metadata": metadata
                 }, mf)
         except Exception:
             pass
@@ -783,14 +795,22 @@ class GoogleGeminiTTSProvider(TTSProvider):
             cat, msg = self.classify_error(adc_err, project=project, model=self.model, location=location)
             raise TTSProviderUnavailableError(f"TTS FAILED / GEMINI TTS UNAVAILABLE [{cat}]: {msg}")
 
-        # 3. Initialize Enterprise Client using Application Default Credentials
-        # DO NOT pass api_key! Enterprise Agent Platform uses ADC.
+        # 3. Initialize Enterprise (Vertex AI) client using Application Default
+        # Credentials. DO NOT pass api_key - the Agent Platform uses ADC.
+        # SDK naming differs across releases: newer SDKs accept `enterprise`,
+        # google-genai 1.x accepts `vertexai`. Pick whichever the installed SDK
+        # actually supports instead of assuming one.
         try:
-            self._client = genai.Client(
-                enterprise=True,
-                project=project,
-                location=location
-            )
+            try:
+                client_params = inspect.signature(genai.Client.__init__).parameters
+            except (TypeError, ValueError):
+                client_params = {}
+            client_kwargs: Dict[str, Any] = {"project": project, "location": location}
+            if "enterprise" in client_params:
+                client_kwargs["enterprise"] = True
+            else:
+                client_kwargs["vertexai"] = True
+            self._client = genai.Client(**client_kwargs)
         except Exception as e:
             cat, msg = self.classify_error(e, project=project, model=self.model, location=location)
             raise TTSProviderUnavailableError(f"TTS FAILED / GEMINI TTS UNAVAILABLE [{cat}]: {msg}")
@@ -896,8 +916,35 @@ class GoogleGeminiTTSProvider(TTSProvider):
             format="wav",
             engine=self.engine,
             voice=chosen_voice,
-            is_development=False
+            is_development=False,
+            metadata=self._build_audio_metadata(
+                model=model,
+                duration=duration,
+                language=language,
+                speaker_config={"mode": "single", "speaker": str(speaker), "voice": chosen_voice},
+            )
         )
+
+    def _build_audio_metadata(
+        self,
+        model: str,
+        duration: float,
+        language: str,
+        speaker_config: Dict[str, Any]
+    ) -> Dict[str, Any]:
+        """Builds non-sensitive generation metadata stored alongside the audio."""
+        return {
+            "provider": "google_gemini_tts",
+            "model": model,
+            "generated_at": utcnow().isoformat(),
+            "duration_seconds": round(float(duration), 2),
+            "sample_rate": 44100,
+            "channels": 1,
+            "sample_width_bits": 16,
+            "language": language,
+            "speaker_config": speaker_config,
+            "generation_status": "SUCCESS"
+        }
 
     def build_multi_speaker_config(
         self,
@@ -961,6 +1008,8 @@ class GoogleGeminiTTSProvider(TTSProvider):
         response = self._generate_with_retry(client, chosen_model, dialogue_prompt, gen_config)
         audio_bytes, mime_type = self._extract_audio_bytes(response, chosen_model)
         wav_bytes, duration = self._convert_to_standard_wav(audio_bytes, mime_type)
+        t_voice = teacher_voice or self.teacher_voice
+        s_voice = student_voice or self.student_voice
 
         return TTSResult(
             audio_bytes=wav_bytes,
@@ -968,7 +1017,16 @@ class GoogleGeminiTTSProvider(TTSProvider):
             format="wav",
             engine=self.engine,
             voice="Teacher+Student",
-            is_development=False
+            is_development=False,
+            metadata=self._build_audio_metadata(
+                model=chosen_model,
+                duration=duration,
+                language=language_code or self.language_code,
+                speaker_config={
+                    "mode": "multi",
+                    "speakers": {"Teacher": t_voice, "Student": s_voice}
+                },
+            )
         )
 
     def _synthesize_dialogue(self, dialogue: List[Dict[str, Any]], parent_cfg: Dict[str, Any]) -> TTSResult:
@@ -1015,7 +1073,23 @@ class GoogleGeminiTTSProvider(TTSProvider):
             format="wav",
             engine=self.engine,
             voice="Teacher+Student",
-            is_development=False
+            is_development=False,
+            metadata=self._build_audio_metadata(
+                model=parent_cfg.get("model") or self.model,
+                duration=final_dur,
+                language=parent_cfg.get("language") or self.language_code,
+                speaker_config={
+                    "mode": "multi_turn",
+                    "speakers": {
+                        "Teacher": parent_cfg.get("teacher_voice") or self.teacher_voice,
+                        "Student": parent_cfg.get("student_voice") or self.student_voice
+                    },
+                    "turns": [
+                        {"speaker": spk, "voice": (self.student_voice if str(spk).lower() == "student" else self.teacher_voice)}
+                        for spk, _ in valid_turns
+                    ]
+                },
+            )
         )
 
     def _concatenate_wav_segments(self, wav_list: List[bytes], pause_seconds: float = 0.25) -> Tuple[bytes, float]:
@@ -1046,16 +1120,30 @@ class GoogleGeminiTTSProvider(TTSProvider):
         return out_bytes, dur
 
     def _convert_to_standard_wav(self, raw_audio: bytes, mime_type: str) -> Tuple[bytes, float]:
+        """
+        Converts a genuine Gemini TTS audio payload to a standard WAV container
+        (16-bit PCM, 44.1 kHz, mono).
+
+        Unary generateContent responses are a complete RIFF/WAV file (24 kHz mono)
+        per the official docs, while streaming/l16 payloads are headerless raw
+        PCM. An unknown container is decoded by FFmpeg instead of being renamed.
+        """
+        if not raw_audio or len(raw_audio) < 100:
+            raise TTSProviderUnavailableError("TTS audio payload is empty or truncated.")
+
+        mime = (mime_type or "").lower()
+        is_riff_wav = len(raw_audio) >= 12 and raw_audio[:4] == b"RIFF" and raw_audio[8:12] == b"WAVE"
+        is_pcm = (not is_riff_wav) and ("l16" in mime or "pcm" in mime or "x-raw" in mime)
+
         with tempfile.TemporaryDirectory() as td:
-            is_pcm = "pcm" in mime_type.lower() or mime_type == "audio/x-raw"
-            ext = ".pcm" if is_pcm else ".bin"
+            ext = ".wav" if is_riff_wav else (".pcm" if is_pcm else ".bin")
             raw_path = os.path.join(td, f"raw_audio{ext}")
             wav_path = os.path.join(td, "speech.wav")
 
             with open(raw_path, "wb") as f:
                 f.write(raw_audio)
 
-            rate_match = re.search(r"rate=(\d+)", mime_type.lower())
+            rate_match = re.search(r"rate=(\d+)", mime)
             input_rate = rate_match.group(1) if rate_match else "24000"
 
             if is_pcm:
@@ -1070,6 +1158,7 @@ class GoogleGeminiTTSProvider(TTSProvider):
                     wav_path
                 ]
             else:
+                # RIFF/WAV (or an unspecified container): decode the real format.
                 cmd = [
                     self.ffmpeg_exe, "-y",
                     "-i", raw_path,
@@ -1079,7 +1168,11 @@ class GoogleGeminiTTSProvider(TTSProvider):
                 ]
 
             try:
-                proc = subprocess.run(cmd, check=True, capture_output=True)
+                subprocess.run(cmd, check=True, capture_output=True)
+            except FileNotFoundError:
+                raise TTSProviderUnavailableError(
+                    f"TTS audio conversion failed: FFmpeg executable not found ('{self.ffmpeg_exe}')."
+                )
             except subprocess.CalledProcessError as e:
                 err_text = e.stderr.decode("utf-8", errors="replace") if e.stderr else str(e)
                 raise TTSProviderUnavailableError(f"TTS audio conversion to WAV failed: {err_text}")
@@ -1087,15 +1180,25 @@ class GoogleGeminiTTSProvider(TTSProvider):
             with open(wav_path, "rb") as wf:
                 wav_bytes = wf.read()
 
+            if len(wav_bytes) < 44 or wav_bytes[:4] != b"RIFF" or wav_bytes[8:12] != b"WAVE":
+                raise TTSProviderUnavailableError("TTS audio conversion produced an invalid WAV container.")
+
             try:
                 with wave.open(wav_path, "rb") as wave_file:
+                    if wave_file.getnchannels() != 1 or wave_file.getsampwidth() != 2 or wave_file.getframerate() != 44100:
+                        raise TTSProviderUnavailableError(
+                            "TTS audio conversion produced an unexpected format "
+                            f"({wave_file.getnchannels()}ch, {wave_file.getsampwidth() * 8}-bit, "
+                            f"{wave_file.getframerate()} Hz)."
+                        )
                     n_frames = wave_file.getnframes()
-                    fr = wave_file.getframerate()
-                    duration = round(n_frames / float(fr), 2)
+                    duration = round(n_frames / 44100.0, 2)
+            except TTSProviderUnavailableError:
+                raise
             except Exception as e:
                 raise TTSProviderUnavailableError(f"Generated WAV file is invalid: {str(e)}")
 
-            if duration <= 0:
+            if duration <= 0 or n_frames <= 0:
                 raise TTSProviderUnavailableError("Generated audio has zero duration.")
 
             return wav_bytes, duration

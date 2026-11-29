@@ -33,9 +33,10 @@ class Settings(BaseSettings):
     # Seeking directly to the end does NOT satisfy this rule by itself.
     video_completion_watch_threshold: float = 95.0
 
-    # Build 06 & 08.4.2: TTS & Video Rendering Parameters
-    tts_provider: str = "neural"        # "elevenlabs", "neural", "local", "deterministic"
-    tts_engine: str = "neural"          # "elevenlabs", "neural", "local", "deterministic"
+    # Build 06 & 08.4.2 / Phase 2B-1: TTS & Video Rendering Parameters
+    # Production narration uses genuine Gemini TTS; tests pin a deterministic double.
+    tts_provider: str = "gemini"        # "gemini", "elevenlabs", "neural", "local", "deterministic"
+    tts_engine: str = "gemini"          # "gemini", "elevenlabs", "neural", "local", "deterministic"
     tts_voice: str = "en-US-AndrewNeural" # High-clarity educational teacher voice
     tts_speed: float = 1.0              # Playback speed multiplier (135-155 WPM)
     elevenlabs_api_key: Optional[str] = None

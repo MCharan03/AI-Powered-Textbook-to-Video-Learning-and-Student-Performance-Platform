@@ -150,6 +150,39 @@ def test_convert_invalid_pcm_raises():
         prov._convert_to_standard_wav(b"not-valid-audio-data", "audio/pcm;rate=24000")
 
 
+def test_convert_complete_riff_wav_response():
+    """Unary Gemini TTS responses arrive as a complete 24 kHz RIFF WAV and are resampled."""
+    prov = GoogleGeminiTTSProvider()
+    pcm = _generate_synthetic_pcm_bytes(duration_sec=1.0, sample_rate=24000)
+    src_buf = io.BytesIO()
+    with wave.open(src_buf, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(24000)
+        wf.writeframes(pcm)
+    src_wav = src_buf.getvalue()
+    assert src_wav[:4] == b"RIFF"
+
+    wav_bytes, duration = prov._convert_to_standard_wav(src_wav, "audio/wav")
+    assert wav_bytes[:4] == b"RIFF" and wav_bytes[8:12] == b"WAVE"
+    assert 0.95 <= duration <= 1.05
+    with wave.open(io.BytesIO(wav_bytes), "rb") as wf:
+        assert wf.getframerate() == 44100
+        assert wf.getnchannels() == 1
+        assert wf.getsampwidth() == 2
+
+
+def test_convert_headerless_l16_stream_response():
+    """Streaming audio/l16 payloads are decoded as raw s16le PCM, never renamed."""
+    prov = GoogleGeminiTTSProvider()
+    pcm = _generate_synthetic_pcm_bytes(duration_sec=0.75, sample_rate=24000)
+    wav_bytes, duration = prov._convert_to_standard_wav(pcm, "audio/l16;rate=24000")
+    assert wav_bytes[:4] == b"RIFF"
+    assert 0.7 <= duration <= 0.8
+    with wave.open(io.BytesIO(wav_bytes), "rb") as wf:
+        assert wf.getframerate() == 44100
+
+
 # ==============================================================================
 # 3. SINGLE-TEACHER NARRATION TESTS
 # ==============================================================================
@@ -169,6 +202,14 @@ def test_teacher_narration_uses_teacher_voice():
     assert res.engine == "gemini_tts"
     assert not res.is_development
     assert res.duration_seconds > 0.5
+    # Generation metadata is recorded without any credentials.
+    assert res.metadata["model"] == "gemini-3.8-flash-tts"
+    assert res.metadata["sample_rate"] == 44100
+    assert res.metadata["channels"] == 1
+    assert res.metadata["speaker_config"]["speaker"] == "Teacher"
+    assert res.metadata["generation_status"] == "SUCCESS"
+    assert "api_key" not in str(res.metadata).lower()
+    assert "token" not in str(res.metadata).lower()
 
     # Check client call arguments
     mock_client.models.generate_content.assert_called_once()
@@ -237,6 +278,10 @@ def test_multi_speaker_dialogue_synthesis():
     assert res.engine == "gemini_tts"
     assert res.duration_seconds > 2.0  # 1.0 + 1.2 + 0.25s pause
     assert mock_client.models.generate_content.call_count == 2
+    # Turn order and both speaker voices are recorded in metadata.
+    turns = res.metadata["speaker_config"]["turns"]
+    assert [t["speaker"] for t in turns] == ["Teacher", "Student"]
+    assert [t["voice"] for t in turns] == ["Aoede", "Puck"]
 
 
 # ==============================================================================
@@ -432,6 +477,43 @@ def test_pipeline_uses_distinct_voices_for_scenes(db_session, monkeypatch):
     assert call2_cfg["voice"] == "Puck"
 
 
+def test_pipeline_fails_closed_when_gemini_tts_fails(db_session):
+    """A TTS failure must fail the job; no silent fallback to synthetic audio."""
+    from tests.test_video_rendering_and_pipeline import create_approved_script_video
+    from app.models.models import VideoRenderingJob
+    from app.services.video_rendering import utcnow
+    import uuid
+
+    db = db_session
+    _, _, _, video = create_approved_script_video(db, title="Fail Closed Lesson")
+
+    failing = GoogleGeminiTTSProvider()
+    with patch.object(
+        failing,
+        "synthesize",
+        side_effect=TTSProviderUnavailableError("Gemini TTS quota exceeded"),
+    ), patch.object(TTSAudioCache, "get", return_value=None):
+        service = VideoGenerationService(tts_engine=failing)
+        job = VideoRenderingJob(
+            job_id=f"job_fail_{uuid.uuid4().hex[:8]}",
+            video_id=video.id,
+            stage_number=1,
+            stage_name="Preparing script and scenes",
+            status="PENDING",
+            progress=0.0,
+            started_at=utcnow(),
+        )
+        db.add(job)
+        db.commit()
+
+        with pytest.raises(Exception):
+            service.run_rendering_pipeline(job.job_id, db, force=True)
+
+        db.refresh(job)
+        assert job.status == "FAILED"
+        assert "Gemini TTS quota exceeded" in (job.error_message or "")
+
+
 # ==============================================================================
 # 8. ENTERPRISE AUTHENTICATION, DIAGNOSTICS & MULTI-SPEAKER SCHEMA TESTS
 # ==============================================================================
@@ -446,12 +528,13 @@ def test_enterprise_client_init_uses_adc_and_no_api_key():
 
         prov._get_client()
 
-        mock_genai_client.assert_called_once_with(
-            enterprise=True,
-            project="my-edu-project",
-            location="global"
-        )
+        mock_genai_client.assert_called_once()
         call_kwargs = mock_genai_client.call_args.kwargs
+        assert call_kwargs.get("project") == "my-edu-project"
+        assert call_kwargs.get("location") == "global"
+        # Vertex/enterprise mode must be enabled using whichever keyword the
+        # installed google-genai SDK actually supports.
+        assert call_kwargs.get("enterprise") is True or call_kwargs.get("vertexai") is True
         assert "api_key" not in call_kwargs or call_kwargs["api_key"] is None
 
 
