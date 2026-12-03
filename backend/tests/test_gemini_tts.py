@@ -646,3 +646,40 @@ def test_gemini_3_8_multi_speaker_request_schema():
     assert call_kwargs["model"] == "gemini-3.8-flash-tts"
     assert "Teacher: Hello class." in call_kwargs["contents"]
     assert call_kwargs["config"].speech_config.multi_speaker_voice_config is not None
+
+
+def test_cache_write_failure_is_logged_and_non_fatal(tmp_path, monkeypatch, caplog):
+    """A disk-cache failure must be visible without failing successful synthesis."""
+    import builtins
+    import logging
+
+    cache = TTSAudioCache(cache_dir=str(tmp_path))
+    result = TTSResult(b"valid-audio-payload", 1.0, "wav", "gemini_tts", "Aoede", False)
+
+    def fail_open(*args, **kwargs):
+        raise OSError("disk is read-only")
+
+    monkeypatch.setattr(builtins, "open", fail_open)
+    with caplog.at_level(logging.WARNING):
+        cache.put("cache-key", result, model="gemini-3.8-flash-tts", language="en-IN")
+
+    assert "Failed to persist synthesized audio cache entry" in caplog.text
+    assert "disk is read-only" in caplog.text
+
+
+def test_validate_configuration_uses_gemini_tts_location():
+    """Readiness diagnostics must report the same location used by Gemini TTS."""
+    with (
+        patch.object(settings, "gemini_tts_enabled", True),
+        patch.object(settings, "google_cloud_project", "test-project"),
+        patch.object(settings, "gemini_tts_location", "us-central1"),
+        patch.object(settings, "google_cloud_location", "global"),
+        patch.dict(os.environ, {"GOOGLE_CLOUD_LOCATION": "europe-west1"}),
+        patch("google.auth.default", return_value=(MagicMock(), "test-project")),
+    ):
+        ok, message, category = GoogleGeminiTTSProvider.validate_configuration()
+
+    assert ok
+    assert category is None
+    assert "us-central1" in message
+    assert "global" not in message

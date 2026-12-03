@@ -27,6 +27,7 @@ import subprocess
 import threading
 import uuid
 import time
+import logging
 from datetime import datetime, timezone
 from typing import List, Dict, Any, Optional, Tuple, Callable, Union
 from abc import ABC, abstractmethod
@@ -43,6 +44,8 @@ from PIL import Image, ImageDraw, ImageFont
 from app.core.config import settings
 from app.core.storage import get_storage
 from app.core.database import SessionLocal
+logger = logging.getLogger(__name__)
+
 from app.models.models import (
     Video, VideoScriptVersion, VideoRenderVersion, ProcessingJob, VideoRenderingJob
 )
@@ -298,8 +301,15 @@ class TTSAudioCache:
                     "is_development": result.is_development,
                     "metadata": metadata
                 }, mf)
-        except Exception:
-            pass
+        except Exception as exc:
+            # Audio synthesis is still successful when cache persistence fails,
+            # but the failure must be observable for production diagnostics.
+            logger.warning(
+                "Failed to persist synthesized audio cache entry %s: %s",
+                key,
+                exc,
+                exc_info=True,
+            )
 
 
 # ==============================================================================
@@ -753,7 +763,14 @@ class GoogleGeminiTTSProvider(TTSProvider):
             return False, "Gemini TTS is disabled in configuration (GEMINI_TTS_ENABLED=false).", "DISABLED"
 
         project = getattr(settings, "google_cloud_project", None) or os.environ.get("GOOGLE_CLOUD_PROJECT")
-        location = getattr(settings, "google_cloud_location", None) or os.environ.get("GOOGLE_CLOUD_LOCATION") or "global"
+        # Keep readiness diagnostics aligned with the location the provider
+        # actually uses for Gemini TTS requests.
+        location = (
+            getattr(settings, "gemini_tts_location", None)
+            or getattr(settings, "google_cloud_location", None)
+            or os.environ.get("GOOGLE_CLOUD_LOCATION")
+            or "global"
+        )
 
         if not project or str(project).strip() in ("", "None", "undefined"):
             cat, msg = cls.classify_error("Missing project", project=None, location=location)
