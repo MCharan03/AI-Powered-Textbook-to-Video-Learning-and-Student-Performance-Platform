@@ -669,12 +669,14 @@ def test_cache_write_failure_is_logged_and_non_fatal(tmp_path, monkeypatch, capl
 
 def test_validate_configuration_uses_gemini_tts_location():
     """Readiness diagnostics must report the same location used by Gemini TTS."""
-    with patch.object(settings, "gemini_tts_enabled", True), \\
-         patch.object(settings, "google_cloud_project", "test-project"), \\
-         patch.object(settings, "gemini_tts_location", "us-central1"), \\
-         patch.object(settings, "google_cloud_location", "global"), \\
-         patch.dict(os.environ, {"GOOGLE_CLOUD_LOCATION": "europe-west1"}), \\
-         patch("google.auth.default", return_value=(MagicMock(), "test-project")):
+    with (
+        patch.object(settings, "gemini_tts_enabled", True),
+        patch.object(settings, "google_cloud_project", "test-project"),
+        patch.object(settings, "gemini_tts_location", "us-central1"),
+        patch.object(settings, "google_cloud_location", "global"),
+        patch.dict(os.environ, {"GOOGLE_CLOUD_LOCATION": "europe-west1"}),
+        patch("google.auth.default", return_value=(MagicMock(), "test-project")),
+    ):
         ok, message, category = GoogleGeminiTTSProvider.validate_configuration()
 
     assert ok
