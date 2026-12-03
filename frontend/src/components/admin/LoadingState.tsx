@@ -51,7 +51,7 @@ export const LoadingState: React.FC<LoadingStateProps> = ({ label = 'Loading…'
               height: '36px',
               borderRadius: 'var(--radius-sm)',
               background:
-                'linear-gradient(90deg, var(--admin-surface-raised) 25%, #E9EEF5 50%, var(--admin-surface-raised) 75%)',
+                'linear-gradient(90deg, var(--admin-surface-raised) 25%, rgba(30, 92, 74, 0.10) 50%, var(--admin-surface-raised) 75%)',
               backgroundSize: '200% 100%',
               animation: 'adm-shimmer 1.4s ease infinite',
             }}

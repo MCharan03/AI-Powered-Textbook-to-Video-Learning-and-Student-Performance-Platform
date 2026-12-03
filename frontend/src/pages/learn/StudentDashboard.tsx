@@ -104,7 +104,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ onNavigate }
                   padding: '2px 8px',
                   borderRadius: 'var(--radius-xs)',
                   backgroundColor: 'rgba(99, 102, 241, 0.25)',
-                  color: '#A5B4FC',
+                  color: 'var(--mist)',
                   fontSize: '11px',
                   fontWeight: 600,
                   letterSpacing: '0.04em',

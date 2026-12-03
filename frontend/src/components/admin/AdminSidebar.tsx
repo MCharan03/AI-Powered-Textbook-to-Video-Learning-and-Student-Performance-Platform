@@ -151,25 +151,36 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         >
           <div
             style={{
-              width: '32px',
-              height: '32px',
-              borderRadius: 'var(--radius-sm)',
-              backgroundColor: 'var(--admin-primary)',
-              color: '#FFFFFF',
+              width: '36px',
+              height: '36px',
+              borderRadius: 'var(--radius-md)',
+              background: 'var(--admin-primary)',
+              color: 'var(--primary-contrast)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               flexShrink: 0,
+              boxShadow:
+                '0 12px 24px -12px rgba(18, 60, 62, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.28)',
             }}
           >
-            <School size={17} />
+            <School size={18} />
           </div>
           {!collapsed && (
             <div style={{ minWidth: 0 }}>
-              <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--admin-text)', lineHeight: '18px' }}>
+              <div
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  fontSize: '16px',
+                  fontWeight: 600,
+                  letterSpacing: '-0.02em',
+                  color: 'var(--admin-text)',
+                  lineHeight: '18px',
+                }}
+              >
                 Veyora Admin
               </div>
-              <div style={{ fontSize: '11px', color: 'var(--admin-text-secondary)' }}>Education Console</div>
+              <div style={{ fontSize: '10.5px', color: 'var(--admin-text-muted)', marginTop: 1 }}>Education Console</div>
             </div>
           )}
         </div>
@@ -189,16 +200,17 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         </nav>
 
         {/* Footer: approval gate note + collapse toggle */}
-        <div style={{ padding: '10px 12px', borderTop: '1px solid var(--admin-border)' }}>
+        <div style={{ padding: '12px', borderTop: '1px solid var(--admin-border)' }}>
           {!collapsed && (
             <div
               style={{
-                fontSize: '11px',
+                fontSize: '10.5px',
                 color: 'var(--admin-text-secondary)',
-                padding: '8px 10px',
-                borderRadius: 'var(--radius-sm)',
+                padding: '10px 12px',
+                borderRadius: 'var(--radius-md)',
                 backgroundColor: 'var(--admin-surface-raised)',
-                marginBottom: '8px',
+                border: '1px solid var(--admin-border-subtle)',
+                marginBottom: '10px',
                 lineHeight: '16px',
               }}
             >

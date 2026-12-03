@@ -249,7 +249,7 @@ export const ParentDashboard: React.FC = () => {
                   label="AVERAGE QUIZ SCORE"
                   value={`${progress.average_quiz_score}%`}
                   detail="Across all assessments"
-                  color="#6366F1"
+                  color="#1E5C4A"
                   icon={CheckCircle2}
                 />
                 <KpiCard
@@ -263,7 +263,7 @@ export const ParentDashboard: React.FC = () => {
                   label="ASSIGNMENTS COMPLETED"
                   value={`${progress.assignments_completed} / ${progress.total_assignments}`}
                   detail={`${progress.total_assignments > 0 ? Math.round((progress.assignments_completed / progress.total_assignments) * 100) : 0}% submitted`}
-                  color="#0891B2"
+                  color="#17585E"
                   icon={ClipboardList}
                 />
               </div>

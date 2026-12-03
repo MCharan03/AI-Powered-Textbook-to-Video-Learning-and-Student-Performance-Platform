@@ -37,16 +37,16 @@ export const StatCard: React.FC<StatCardProps> = ({
   const t = toneStyles[tone];
   return (
     <div
-      className="adm-card"
+      className={`adm-card${onClick ? ' lift' : ''}`}
       onClick={onClick}
       style={{
-        padding: '16px',
+        padding: '18px 18px',
         display: 'flex',
         alignItems: 'flex-start',
         justifyContent: 'space-between',
         gap: '12px',
         cursor: onClick ? 'pointer' : 'default',
-        transition: 'box-shadow var(--duration-fast) ease',
+        borderRadius: 'var(--radius-lg)',
       }}
     >
       <div style={{ minWidth: 0 }}>
@@ -79,15 +79,17 @@ export const StatCard: React.FC<StatCardProps> = ({
       {Icon && (
         <div
           style={{
-            width: '38px',
-            height: '38px',
+            width: '40px',
+            height: '40px',
             borderRadius: 'var(--radius-md)',
             backgroundColor: t.iconBg,
+            border: '1px solid var(--border-subtle)',
             color: t.iconColor,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             flexShrink: 0,
+            boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.5)',
           }}
         >
           <Icon size={19} strokeWidth={2} />

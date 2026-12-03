@@ -8,9 +8,8 @@ interface HeaderBarProps {
 }
 
 /**
- * Learning Portal Header Bar.
- * Unslop refactored: Clean breadcrumbs, explicit domain pill, accessible user menu,
- * and seamless light/dark theme toggle button.
+ * Learning Portal Header Bar — frosted glass, quiet breadcrumbs,
+ * domain pill, theme toggle and a tactile sign-out control.
  */
 export const HeaderBar: React.FC<HeaderBarProps> = ({ breadcrumbs }) => {
   const { user, logout } = useAuth();
@@ -19,38 +18,31 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ breadcrumbs }) => {
   const domain = isAdmin ? 'admin.veyoralabs.net' : 'learn.veyoralabs.net';
 
   return (
-    <header
-      style={{
-        height: 'var(--header-height)',
-        padding: '0 24px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        borderBottom: '1px solid var(--border)',
-        backgroundColor: 'var(--surface)',
-        position: 'sticky',
-        top: 0,
-        zIndex: 100,
-        transition: 'background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease)',
-      }}
-    >
-      {/* Left: Domain Indicator & Clean Breadcrumbs */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+    <header className="adm-header">
+      <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0 }}>
         <span
+          className="lrn-pill"
           style={{
-            padding: '3px 8px',
-            borderRadius: 'var(--radius-xs)',
             fontSize: '11px',
-            fontWeight: 600,
-            backgroundColor: 'var(--primary-soft)',
+            letterSpacing: '0.03em',
+            padding: '4px 10px',
             color: 'var(--primary)',
-            border: '1px solid var(--border)',
-            letterSpacing: '0.02em',
+            borderColor: 'var(--border)',
+            background: 'var(--primary-soft)',
           }}
         >
           {domain}
         </span>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: 'var(--text-secondary)' }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '7px',
+            fontSize: '13px',
+            color: 'var(--text-secondary)',
+            minWidth: 0,
+          }}
+        >
           {breadcrumbs.map((crumb, idx) => {
             const isLast = idx === breadcrumbs.length - 1;
             return (
@@ -60,6 +52,9 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ breadcrumbs }) => {
                   style={{
                     color: isLast ? 'var(--text)' : 'var(--text-secondary)',
                     fontWeight: isLast ? 600 : 400,
+                    whiteSpace: 'nowrap',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
                   }}
                 >
                   {crumb}
@@ -70,7 +65,6 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ breadcrumbs }) => {
         </div>
       </div>
 
-      {/* Right: Theme Toggle, User Profile & Sign Out */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
         <button
           type="button"
@@ -84,16 +78,16 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ breadcrumbs }) => {
 
         {user && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{ textAlign: 'right' }}>
+            <div style={{ textAlign: 'right', lineHeight: 1.25 }}>
               <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)' }}>
                 {user.name}
               </div>
               <div
                 style={{
-                  fontSize: '10.5px',
-                  color: 'var(--text-secondary)',
+                  fontSize: '10px',
+                  color: 'var(--text-muted)',
                   textTransform: 'uppercase',
-                  letterSpacing: '0.04em',
+                  letterSpacing: '0.09em',
                 }}
               >
                 {user.role}
@@ -103,13 +97,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({ breadcrumbs }) => {
               onClick={logout}
               title="Sign Out"
               className="lrn-btn lrn-btn-secondary"
-              style={{
-                padding: '5px 10px',
-                fontSize: '12px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-              }}
+              style={{ padding: '6px 11px', fontSize: '12px', borderRadius: 999 }}
             >
               <LogOut size={13} />
               <span>Sign Out</span>

@@ -144,14 +144,14 @@ export const ReadOnlyDashboard: React.FC<ReadOnlyDashboardProps> = ({ onNavigate
               label="AVERAGE MASTERY"
               value={`${dashboard.average_mastery_percentage}%`}
               detail="Across linked students"
-              color="#6366F1"
+              color="#1E5C4A"
               icon={TrendingUp}
             />
             <MetricCard
               label="AVERAGE QUIZ SCORE"
               value={`${dashboard.average_quiz_score}%`}
               detail="Based on submitted quizzes"
-              color="#0891B2"
+              color="#17585E"
               icon={CheckCircle2}
             />
             <MetricCard

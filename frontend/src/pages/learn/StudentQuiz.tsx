@@ -324,8 +324,8 @@ export const StudentQuiz: React.FC<StudentQuizProps> = ({ onNavigate, quizId, to
                 padding: '8px 16px',
                 borderRadius: '6px',
                 backgroundColor: 'transparent',
-                border: '1px solid #CBD5E1',
-                color: '#64748B',
+                border: '1px solid var(--border)',
+                color: 'var(--text-secondary)',
                 cursor: currentIdx === 0 ? 'not-allowed' : 'pointer',
                 opacity: currentIdx === 0 ? 0.5 : 1,
               }}
@@ -340,7 +340,7 @@ export const StudentQuiz: React.FC<StudentQuizProps> = ({ onNavigate, quizId, to
                 style={{
                   padding: '10px 24px',
                   borderRadius: '8px',
-                  backgroundColor: '#2563EB',
+                  backgroundColor: 'var(--primary)',
                   color: '#FFFFFF',
                   border: 'none',
                   fontWeight: 600,
@@ -358,7 +358,7 @@ export const StudentQuiz: React.FC<StudentQuizProps> = ({ onNavigate, quizId, to
                 style={{
                   padding: '8px 20px',
                   borderRadius: '6px',
-                  backgroundColor: '#2563EB',
+                  backgroundColor: 'var(--primary)',
                   color: '#FFFFFF',
                   border: 'none',
                   fontWeight: 600,

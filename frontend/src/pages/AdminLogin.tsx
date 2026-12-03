@@ -5,17 +5,17 @@ import {
   ShieldCheck,
   Eye,
   EyeOff,
-  Lock,
   ArrowRight,
   ShieldAlert,
   Sun,
   Moon,
+  Lock,
 } from 'lucide-react';
 
 /**
- * Administrator Console Login (admin.example.com).
- * Unslop refactored: Dark premium cockpit theme, security shield identity,
- * quick-fill demo credentials, password visibility toggle, accessible error handling.
+ * Administrator Console Login (admin.veyoralabs.net).
+ * Sunlit-glass redesign: single centred frosted panel, deep teal identity,
+ * clay security mark and quiet, precise motion.
  */
 export const AdminLogin: React.FC = () => {
   const { login } = useAuth();
@@ -50,156 +50,77 @@ export const AdminLogin: React.FC = () => {
   };
 
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        backgroundColor: 'var(--bg)',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '24px',
-        color: 'var(--text)',
-        fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
-        position: 'relative',
-      }}
-    >
+    <div className="auth-shell auth-shell--solo">
       <button
         type="button"
         onClick={toggleTheme}
         title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
         className="theme-toggle-btn"
         aria-label="Toggle visual theme"
-        style={{ position: 'absolute', top: 20, right: 24 }}
+        style={{ position: 'fixed', top: 22, right: 24, zIndex: 20 }}
       >
         {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
       </button>
-      <div style={{ width: '100%', maxWidth: '420px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-        {/* Brand Header */}
-        <div style={{ textAlign: 'center' }}>
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: '42px',
-              height: '42px',
-              borderRadius: 'var(--radius-md, 6px)',
-              backgroundColor: '#6366F1',
-              color: '#FFFFFF',
-              marginBottom: '14px',
-              boxShadow: '0 2px 8px rgba(99, 102, 241, 0.35)',
-            }}
-          >
-            <ShieldCheck size={22} strokeWidth={2.2} />
-          </div>
 
-          <div
-            style={{
-              display: 'inline-block',
-              padding: '3px 9px',
-              borderRadius: 'var(--radius-xs, 4px)',
-              backgroundColor: 'rgba(99, 102, 241, 0.15)',
-              border: '1px solid rgba(99, 102, 241, 0.3)',
-              color: '#A5B4FC',
-              fontSize: '11px',
-              fontWeight: 600,
-              letterSpacing: '0.04em',
-              marginBottom: '10px',
-            }}
-          >
+      <div
+        style={{
+          width: '100%',
+          maxWidth: 440,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 22,
+          animation: 'fade-up 900ms var(--ease-out) both',
+        }}
+      >
+        <div style={{ textAlign: 'center' }}>
+          <div className="auth-mark auth-mark--clay" style={{ margin: '0 auto 18px' }}>
+            <ShieldCheck size={23} strokeWidth={2} />
+          </div>
+          <div className="eyebrow" style={{ marginBottom: 10 }}>
             admin.veyoralabs.net
           </div>
-
-          <h1 style={{ fontSize: '22px', fontWeight: 700, color: 'var(--text)', letterSpacing: '-0.015em' }}>
-            Institutional Administration
+          <h1
+            className="display-serif"
+            style={{ fontSize: 'clamp(30px, 4vw, 40px)', lineHeight: 1.02 }}
+          >
+            Institutional
+            <br />
+            <em style={{ fontStyle: 'italic', color: 'var(--primary)' }}>Administration</em>
           </h1>
-          <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', marginTop: '4px' }}>
-            Governance console for curriculum pipelines and publishing
+          <p
+            style={{
+              marginTop: 12,
+              fontSize: '13.5px',
+              lineHeight: 1.6,
+              color: 'var(--text-secondary)',
+              maxWidth: '36ch',
+              marginInline: 'auto',
+            }}
+          >
+            Governance console for curriculum pipelines, review gates and publishing.
           </p>
         </div>
 
-        {/* Auth Card */}
-        <div
-          className="adm-card"
-          style={{
-            padding: '28px',
-            backgroundColor: 'var(--surface)',
-            border: '1px solid var(--border)',
-            borderRadius: '8px',
-          }}
-        >
-          {/* Quick Demo Fill Helper */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '8px 12px',
-              backgroundColor: 'var(--surface-raised)',
-              borderRadius: '6px',
-              border: '1px solid var(--border)',
-              marginBottom: '18px',
-              fontSize: '12px',
-            }}
-          >
-            <span style={{ color: 'var(--text-secondary)' }}>
-              Demo: <strong style={{ color: 'var(--text)' }}>System Admin</strong>
+        <section className="auth-panel auth-panel--solo">
+          <div className="demo-strip" style={{ marginBottom: 18 }}>
+            <span>
+              Demo: <strong>System Admin</strong>
             </span>
-            <button
-              type="button"
-              onClick={applyDemoAdmin}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: 'var(--primary)',
-                fontWeight: 600,
-                fontSize: '11.5px',
-                cursor: 'pointer',
-                padding: '2px 4px',
-              }}
-            >
-              Fill Credentials
+            <button type="button" onClick={applyDemoAdmin}>
+              Fill credentials
             </button>
           </div>
 
           {error && (
-            <div
-              role="alert"
-              style={{
-                display: 'flex',
-                alignItems: 'flex-start',
-                gap: '8px',
-                padding: '10px 12px',
-                borderRadius: '6px',
-                backgroundColor: 'rgba(239, 68, 68, 0.15)',
-                border: '1px solid rgba(239, 68, 68, 0.3)',
-                color: 'var(--admin-error, #F87171)',
-                fontSize: '12.5px',
-                marginBottom: '18px',
-                lineHeight: 1.4,
-              }}
-            >
-              <ShieldAlert size={16} style={{ flexShrink: 0, marginTop: '2px' }} />
+            <div className="auth-error" role="alert">
+              <ShieldAlert size={16} style={{ flexShrink: 0, marginTop: 2 }} />
               <div>{error}</div>
             </div>
           )}
 
-          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            {/* Email Field */}
-            <div>
-              <label
-                htmlFor="admin-email-input"
-                style={{
-                  display: 'block',
-                  fontSize: '12.5px',
-                  fontWeight: 600,
-                  color: 'var(--text)',
-                  marginBottom: '6px',
-                }}
-              >
-                Administrator Email or Username
-              </label>
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+            <div className="auth-field">
+              <label htmlFor="admin-email-input">Administrator Email or Username</label>
               <input
                 id="admin-email-input"
                 type="text"
@@ -207,39 +128,12 @@ export const AdminLogin: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@example.com"
-                style={{
-                  width: '100%',
-                  padding: '9px 12px',
-                  borderRadius: '6px',
-                  backgroundColor: 'var(--surface-raised)',
-                  border: '1px solid var(--border)',
-                  color: 'var(--text)',
-                  fontSize: '13.5px',
-                  outline: 'none',
-                  boxSizing: 'border-box',
-                  fontFamily: 'inherit',
-                  transition: 'border-color 100ms ease',
-                }}
               />
-              <p style={{ margin: '4px 0 0 0', fontSize: '11.5px', color: 'var(--text-secondary)' }}>
-                Use your registered institutional credentials
-              </p>
+              <p>Use your registered institutional credentials</p>
             </div>
 
-            {/* Password Field */}
-            <div>
-              <label
-                htmlFor="admin-password-input"
-                style={{
-                  display: 'block',
-                  fontSize: '12.5px',
-                  fontWeight: 600,
-                  color: 'var(--text)',
-                  marginBottom: '6px',
-                }}
-              >
-                Password
-              </label>
+            <div className="auth-field">
+              <label htmlFor="admin-password-input">Password</label>
               <div style={{ position: 'relative' }}>
                 <input
                   id="admin-password-input"
@@ -248,18 +142,7 @@ export const AdminLogin: React.FC = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter administrator password"
-                  style={{
-                    width: '100%',
-                    padding: '9px 36px 9px 12px',
-                    borderRadius: '6px',
-                    backgroundColor: 'var(--surface-raised)',
-                    border: '1px solid var(--border)',
-                    color: 'var(--text)',
-                    fontSize: '13.5px',
-                    outline: 'none',
-                    boxSizing: 'border-box',
-                    fontFamily: 'inherit',
-                  }}
+                  style={{ paddingRight: 38 }}
                 />
                 <button
                   type="button"
@@ -267,16 +150,16 @@ export const AdminLogin: React.FC = () => {
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   style={{
                     position: 'absolute',
-                    right: '10px',
+                    right: 10,
                     top: '50%',
                     transform: 'translateY(-50%)',
                     background: 'none',
                     border: 'none',
-                    color: '#94A3B8',
+                    color: 'var(--text-muted)',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
-                    padding: '2px',
+                    padding: 2,
                   }}
                 >
                   {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -284,26 +167,29 @@ export const AdminLogin: React.FC = () => {
               </div>
             </div>
 
-            <button
-              id="admin-signin-button"
-              type="submit"
-              disabled={loading}
-              className="adm-btn adm-btn-primary"
-              style={{
-                marginTop: '4px',
-                width: '100%',
-                padding: '10px',
-                fontSize: '13.5px',
-                fontWeight: 600,
-              }}
-            >
+            <button id="admin-signin-button" type="submit" disabled={loading} className="auth-submit">
               {loading ? 'Authenticating…' : 'Sign In to Executive Console'}
+              {!loading && <ArrowRight size={15} />}
             </button>
           </form>
-        </div>
 
-        {/* Footer Navigation */}
-        <div style={{ textAlign: 'center', fontSize: '12.5px', color: '#94A3B8' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 7,
+              marginTop: 18,
+              fontSize: 11.5,
+              color: 'var(--text-muted)',
+            }}
+          >
+            <Lock size={12} />
+            Restricted to institutional administrators
+          </div>
+        </section>
+
+        <div className="auth-footer-link">
           <span>Student, Parent, or Teacher? </span>
           <button
             type="button"
@@ -312,16 +198,6 @@ export const AdminLogin: React.FC = () => {
                 localStorage.setItem('active_portal', 'learn');
               } catch {}
               window.location.search = '';
-            }}
-            style={{
-              background: 'none',
-              border: 'none',
-              color: '#A5B4FC',
-              fontWeight: 600,
-              cursor: 'pointer',
-              textDecoration: 'underline',
-              padding: 0,
-              fontSize: 'inherit',
             }}
           >
             Switch to Learning Portal →

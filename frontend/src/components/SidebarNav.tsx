@@ -8,7 +8,6 @@ import {
   TrendingUp,
   Users,
   GraduationCap,
-  Sparkles,
 } from 'lucide-react';
 import { useAuth } from '../lib/authContext';
 
@@ -25,7 +24,7 @@ interface NavItemDef {
 
 /**
  * Learning-portal navigation (Student / Parent / Teacher).
- * Unslop refactored: Crisp SVG icons, tactile interactive states, restrained typography.
+ * Frosted glass rail, serif wordmark, spring-eased active states.
  */
 export const SidebarNav: React.FC<SidebarNavProps> = ({ currentRoute, onRouteChange }) => {
   const { user } = useAuth();
@@ -42,7 +41,7 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({ currentRoute, onRouteCha
   ];
 
   const parentNavItems: NavItemDef[] = [
-    { id: 'parent-dashboard', label: "Student Progress", icon: Users },
+    { id: 'parent-dashboard', label: 'Student Progress', icon: Users },
   ];
 
   const teacherNavItems: NavItemDef[] = [
@@ -54,23 +53,14 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({ currentRoute, onRouteCha
 
   return (
     <aside
-      style={{
-        width: 'var(--learn-sidebar-width)',
-        minWidth: 'var(--learn-sidebar-width)',
-        backgroundColor: 'var(--learn-surface)',
-        borderRight: '1px solid var(--learn-border)',
-        display: 'flex',
-        flexDirection: 'column',
-        height: '100vh',
-        position: 'sticky',
-        top: 0,
-      }}
+      className="adm-sidebar"
+      style={{ width: 'var(--learn-sidebar-width)', minWidth: 'var(--learn-sidebar-width)' }}
     >
-      {/* Brand Header */}
+      {/* Brand */}
       <div
         style={{
-          padding: '16px 20px',
-          borderBottom: '1px solid var(--learn-border)',
+          padding: '18px 18px',
+          borderBottom: '1px solid var(--border)',
           display: 'flex',
           alignItems: 'center',
           gap: '12px',
@@ -79,24 +69,35 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({ currentRoute, onRouteCha
       >
         <div
           style={{
-            width: '30px',
-            height: '30px',
-            borderRadius: 'var(--radius-sm)',
-            backgroundColor: 'var(--learn-primary)',
-            color: '#FFFFFF',
+            width: '36px',
+            height: '36px',
+            borderRadius: 'var(--radius-md)',
+            background: 'var(--learn-primary)',
+            color: 'var(--primary-contrast)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             flexShrink: 0,
+            boxShadow:
+              '0 12px 24px -12px rgba(22, 60, 46, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.28)',
           }}
         >
-          <GraduationCap size={18} strokeWidth={2.2} />
+          <GraduationCap size={19} strokeWidth={2} />
         </div>
         <div style={{ minWidth: 0 }}>
-          <h2 style={{ fontSize: '14px', fontWeight: 700, color: 'var(--learn-text)', lineHeight: 1.2 }}>
+          <h2
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: '16px',
+              fontWeight: 600,
+              letterSpacing: '-0.02em',
+              color: 'var(--learn-text)',
+              lineHeight: 1.15,
+            }}
+          >
             {isParent ? 'Parent Portal' : isTeacher ? 'Teacher Portal' : 'Veyora Learn'}
           </h2>
-          <p style={{ fontSize: '11px', color: 'var(--learn-text-secondary)', marginTop: '2px' }}>
+          <p style={{ fontSize: '10.5px', color: 'var(--learn-text-muted)', marginTop: 2 }}>
             {isParent
               ? 'Academic Guardian View'
               : isTeacher
@@ -106,29 +107,13 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({ currentRoute, onRouteCha
         </div>
       </div>
 
-      {/* Navigation List */}
+      {/* Navigation */}
       <nav
-        style={{
-          padding: '12px 10px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '3px',
-          flex: 1,
-          overflowY: 'auto',
-        }}
+        className="adm-sidebar-nav"
+        aria-label="Learning navigation"
+        style={{ padding: '14px 12px' }}
       >
-        <div
-          style={{
-            fontSize: '10px',
-            fontWeight: 600,
-            color: 'var(--learn-text-muted)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.06em',
-            padding: '8px 10px 4px 10px',
-          }}
-        >
-          Curriculum
-        </div>
+        <div className="adm-nav-section-label">Curriculum</div>
 
         {items.map((item) => {
           const isActive = currentRoute === item.id;
@@ -137,32 +122,19 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({ currentRoute, onRouteCha
             <button
               key={item.id}
               onClick={() => onRouteChange(item.id)}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
-                width: '100%',
-                padding: '8px 12px',
-                borderRadius: 'var(--radius-md)',
-                border: 'none',
-                textAlign: 'left',
-                fontSize: '13px',
-                fontWeight: isActive ? 600 : 500,
-                backgroundColor: isActive ? 'var(--learn-primary-soft)' : 'transparent',
-                color: isActive ? 'var(--learn-primary)' : 'var(--learn-text-secondary)',
-                cursor: 'pointer',
-                transition: 'all var(--duration-fast) var(--ease)',
-              }}
+              className={`adm-nav-item${isActive ? ' active' : ''}`}
+              aria-current={isActive ? 'page' : undefined}
             >
-              <Icon size={16} strokeWidth={isActive ? 2.2 : 1.8} />
+              <Icon size={16} strokeWidth={isActive ? 2.1 : 1.8} />
               <span style={{ flex: 1 }}>{item.label}</span>
               {isActive && (
                 <span
                   style={{
-                    width: '5px',
-                    height: '5px',
+                    width: 6,
+                    height: 6,
                     borderRadius: '50%',
-                    backgroundColor: 'var(--learn-primary)',
+                    background: 'var(--learn-primary)',
+                    boxShadow: '0 0 0 4px var(--learn-primary-soft)',
                   }}
                 />
               )}
@@ -171,29 +143,31 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({ currentRoute, onRouteCha
         })}
       </nav>
 
-      {/* Bottom Context Pill */}
+      {/* Session pill */}
       <div
         style={{
           margin: '12px',
-          padding: '10px 12px',
+          padding: '11px 13px',
           borderRadius: 'var(--radius-md)',
-          backgroundColor: 'var(--learn-surface-raised)',
-          border: '1px solid var(--learn-border)',
+          background: 'var(--surface-raised)',
+          border: '1px solid var(--border)',
           display: 'flex',
           alignItems: 'center',
-          gap: '8px',
+          gap: '9px',
+          boxShadow: 'var(--shadow-sm)',
         }}
       >
         <span
           style={{
-            width: '6px',
-            height: '6px',
+            width: 7,
+            height: 7,
             borderRadius: '50%',
-            backgroundColor: 'var(--learn-success)',
+            background: 'var(--learn-success)',
             flexShrink: 0,
+            boxShadow: '0 0 0 4px var(--learn-success-soft)',
           }}
         />
-        <div style={{ fontSize: '11px', color: 'var(--learn-text-secondary)', lineHeight: 1.4 }}>
+        <div style={{ fontSize: '11.5px', color: 'var(--learn-text-secondary)', lineHeight: 1.4 }}>
           {user?.name || 'Active Session'}
         </div>
       </div>

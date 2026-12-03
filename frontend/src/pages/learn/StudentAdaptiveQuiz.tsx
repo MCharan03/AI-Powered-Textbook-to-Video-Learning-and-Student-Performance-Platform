@@ -195,7 +195,7 @@ export const StudentAdaptiveQuiz: React.FC<StudentAdaptiveQuizProps> = ({ onNavi
 
         {questionResults.length > 0 && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <h2 style={{ fontSize: '18px', fontWeight: 700, color: '#1E293B' }}>Question Breakdown & Explanations</h2>
+            <h2 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text)' }}>Question Breakdown & Explanations</h2>
             {questionResults.map((qr, qidx) => (
               <div
                 key={qr.question_id || qidx}

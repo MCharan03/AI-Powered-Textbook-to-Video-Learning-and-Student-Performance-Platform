@@ -274,8 +274,8 @@ export const StudentAssignments: React.FC<StudentAssignmentsProps> = ({ onNaviga
                   style={{
                     padding: '16px 20px',
                     borderRadius: 10,
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #E2E8F0',
+                    backgroundColor: 'var(--surface-solid)',
+                    border: '1px solid var(--border)',
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
@@ -285,22 +285,22 @@ export const StudentAssignments: React.FC<StudentAssignmentsProps> = ({ onNaviga
                 >
                   <div style={{ flex: 1, minWidth: 260 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
-                      <span style={{ fontSize: 11, fontWeight: 700, color: '#2563EB', textTransform: 'uppercase' }}>
+                      <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--primary)', textTransform: 'uppercase' }}>
                         {assign.subject_name} · {assign.chapter_title}
                       </span>
                       {assign.topic_title && (
-                        <span style={{ fontSize: 11, color: '#64748B' }}>
+                        <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
                           · {assign.topic_title}
                         </span>
                       )}
                     </div>
-                    <div style={{ fontSize: 16, fontWeight: 700, color: '#0F172A' }}>
+                    <div style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>
                       {assign.title}
                     </div>
                     <p style={{ ...mutedText, margin: '4px 0 6px', maxWidth: 600 }}>
                       {assign.description}
                     </p>
-                    <div style={{ display: 'flex', gap: 16, fontSize: 12, color: '#64748B', flexWrap: 'wrap' }}>
+                    <div style={{ display: 'flex', gap: 16, fontSize: 12, color: 'var(--text-secondary)', flexWrap: 'wrap' }}>
                       <span>👨‍🏫 Teacher: <strong>{assign.teacher_name}</strong></span>
                       <span>📅 Due: <strong>{new Date(assign.due_date).toLocaleDateString()}</strong></span>
                       <span>🎯 Total: <strong>{assign.total_points} pts</strong></span>
@@ -308,12 +308,12 @@ export const StudentAssignments: React.FC<StudentAssignmentsProps> = ({ onNaviga
 
                     {/* Graded banner if graded */}
                     {assign.status === 'GRADED' && (
-                      <div style={{ marginTop: 10, padding: '8px 12px', borderRadius: 8, backgroundColor: '#F0FDF4', border: '1px solid #BBF7D0', display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-                        <span style={{ fontSize: 13, fontWeight: 750, color: '#166534' }}>
+                      <div style={{ marginTop: 10, padding: '8px 12px', borderRadius: 8, backgroundColor: 'var(--success-soft)', border: '1px solid rgba(44, 122, 88, 0.28)', display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                        <span style={{ fontSize: 13, fontWeight: 750, color: 'var(--success)' }}>
                           Score: {assign.score} / {assign.total_points}
                         </span>
                         {assign.feedback && (
-                          <span style={{ fontSize: 12, color: '#15803D' }}>
+                          <span style={{ fontSize: 12, color: 'var(--success)' }}>
                             Feedback: "{assign.feedback}"
                           </span>
                         )}
@@ -343,13 +343,13 @@ export const StudentAssignments: React.FC<StudentAssignmentsProps> = ({ onNaviga
       {/* DETAIL & SUBMISSION MODAL */}
       {selectedAssignment && (
         <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, padding: 20 }}>
-          <div style={{ backgroundColor: '#FFFFFF', borderRadius: 16, width: '100%', maxWidth: 720, maxHeight: '90vh', overflowY: 'auto', padding: 28, boxShadow: '0 20px 25px -5px rgba(0,0,0,0.2)' }}>
+          <div style={{ backgroundColor: 'var(--surface-solid)', borderRadius: 16, width: '100%', maxWidth: 720, maxHeight: '90vh', overflowY: 'auto', padding: 28, boxShadow: '0 20px 25px -5px rgba(0,0,0,0.2)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
               <div>
-                <span style={{ fontSize: 11, fontWeight: 700, color: '#2563EB', textTransform: 'uppercase' }}>
+                <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--primary)', textTransform: 'uppercase' }}>
                   {selectedAssignment.subject_name} · {selectedAssignment.chapter_title} {selectedAssignment.topic_title ? `· ${selectedAssignment.topic_title}` : ''}
                 </span>
-                <h2 style={{ fontSize: 22, fontWeight: 750, color: '#0F172A', margin: '4px 0 0' }}>
+                <h2 style={{ fontSize: 22, fontWeight: 750, color: 'var(--text)', margin: '4px 0 0' }}>
                   {selectedAssignment.title}
                 </h2>
                 <p style={{ ...mutedText, margin: '4px 0 0' }}>
@@ -359,7 +359,7 @@ export const StudentAssignments: React.FC<StudentAssignmentsProps> = ({ onNaviga
               <button
                 type="button"
                 onClick={() => setSelectedAssignment(null)}
-                style={{ background: 'none', border: 'none', fontSize: 22, cursor: 'pointer', color: '#64748B' }}
+                style={{ background: 'none', border: 'none', fontSize: 22, cursor: 'pointer', color: 'var(--text-secondary)' }}
               >
                 ✕
               </button>
@@ -367,7 +367,7 @@ export const StudentAssignments: React.FC<StudentAssignmentsProps> = ({ onNaviga
 
             {/* Status indicator */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-              <span style={{ fontSize: 13, fontWeight: 650, color: '#334155' }}>Status:</span>
+              <span style={{ fontSize: 13, fontWeight: 650, color: 'var(--text-secondary)' }}>Status:</span>
               <span
                 style={{
                   padding: '3px 9px',
@@ -379,17 +379,17 @@ export const StudentAssignments: React.FC<StudentAssignmentsProps> = ({ onNaviga
               >
                 {getStatusBadge(selectedAssignment.status).label}
               </span>
-              <span style={{ fontSize: 12, color: '#64748B' }}>
+              <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
                 Max points: {selectedAssignment.total_points}
               </span>
             </div>
 
             {/* Instructions */}
-            <div style={{ padding: '14px 16px', borderRadius: 10, backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', marginBottom: 20 }}>
-              <div style={{ fontSize: 12, fontWeight: 700, color: '#475569', textTransform: 'uppercase', marginBottom: 6 }}>
+            <div style={{ padding: '14px 16px', borderRadius: 10, backgroundColor: 'var(--surface-raised)', border: '1px solid var(--border)', marginBottom: 20 }}>
+              <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: 6 }}>
                 Instructions / Description
               </div>
-              <div style={{ fontSize: 14, color: '#0F172A', whiteSpace: 'pre-wrap', lineHeight: 1.5 }}>
+              <div style={{ fontSize: 14, color: 'var(--text)', whiteSpace: 'pre-wrap', lineHeight: 1.5 }}>
                 {selectedAssignment.description}
               </div>
               {selectedAssignment.attachment_url && (
@@ -398,7 +398,7 @@ export const StudentAssignments: React.FC<StudentAssignmentsProps> = ({ onNaviga
                     href={selectedAssignment.attachment_url}
                     target="_blank"
                     rel="noreferrer"
-                    style={{ color: '#2563EB', fontWeight: 600, fontSize: 13, textDecoration: 'underline' }}
+                    style={{ color: 'var(--primary)', fontWeight: 600, fontSize: 13, textDecoration: 'underline' }}
                   >
                     📎 Teacher Attachment / Resource
                   </a>
@@ -408,22 +408,22 @@ export const StudentAssignments: React.FC<StudentAssignmentsProps> = ({ onNaviga
 
             {/* Graded evaluation panel if graded */}
             {selectedAssignment.status === 'GRADED' && (
-              <div style={{ padding: '16px 20px', borderRadius: 10, backgroundColor: '#F0FDF4', border: '1px solid #BBF7D0', marginBottom: 20 }}>
+              <div style={{ padding: '16px 20px', borderRadius: 10, backgroundColor: 'var(--success-soft)', border: '1px solid rgba(44, 122, 88, 0.28)', marginBottom: 20 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: 13, fontWeight: 700, color: '#166534', textTransform: 'uppercase' }}>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--success)', textTransform: 'uppercase' }}>
                     Graded Evaluation
                   </span>
-                  <span style={{ fontSize: 18, fontWeight: 800, color: '#15803D' }}>
+                  <span style={{ fontSize: 18, fontWeight: 800, color: 'var(--success)' }}>
                     {selectedAssignment.score} / {selectedAssignment.total_points} pts
                   </span>
                 </div>
                 {selectedAssignment.feedback && (
-                  <div style={{ marginTop: 8, fontSize: 14, color: '#14532D', fontStyle: 'italic' }}>
+                  <div style={{ marginTop: 8, fontSize: 14, color: 'var(--success)', fontStyle: 'italic' }}>
                     "{selectedAssignment.feedback}"
                   </div>
                 )}
                 {selectedAssignment.graded_at && (
-                  <div style={{ marginTop: 6, fontSize: 11, color: '#166534' }}>
+                  <div style={{ marginTop: 6, fontSize: 11, color: 'var(--success)' }}>
                     Graded on {new Date(selectedAssignment.graded_at).toLocaleString()}
                   </div>
                 )}
@@ -432,17 +432,17 @@ export const StudentAssignments: React.FC<StudentAssignmentsProps> = ({ onNaviga
 
             {/* Submission Area */}
             {selectedAssignment.has_submission ? (
-              <div style={{ padding: '16px 20px', borderRadius: 10, backgroundColor: '#F8FAFC', border: '1px solid #CBD5E1' }}>
+              <div style={{ padding: '16px 20px', borderRadius: 10, backgroundColor: 'var(--surface-raised)', border: '1px solid var(--border)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                  <div style={{ fontSize: 13, fontWeight: 700, color: '#1E293B' }}>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text)' }}>
                     Your Submitted Work
                   </div>
-                  <span style={{ fontSize: 11, color: '#64748B' }}>
+                  <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
                     Submitted: {selectedAssignment.submitted_at ? new Date(selectedAssignment.submitted_at).toLocaleString() : 'Yes'}
                   </span>
                 </div>
-                <div style={{ fontSize: 14, color: '#0F172A', whiteSpace: 'pre-wrap', backgroundColor: '#FFFFFF', padding: 12, borderRadius: 8, border: '1px solid #E2E8F0' }}>
-                  {selectedAssignment.submission_text || <span style={{ color: '#94A3B8' }}>No text submitted.</span>}
+                <div style={{ fontSize: 14, color: 'var(--text)', whiteSpace: 'pre-wrap', backgroundColor: 'var(--surface-solid)', padding: 12, borderRadius: 8, border: '1px solid var(--border)' }}>
+                  {selectedAssignment.submission_text || <span style={{ color: 'var(--text-muted)' }}>No text submitted.</span>}
                 </div>
                 {selectedAssignment.file_url && (
                   <div style={{ marginTop: 12 }}>
@@ -450,7 +450,7 @@ export const StudentAssignments: React.FC<StudentAssignmentsProps> = ({ onNaviga
                       href={selectedAssignment.file_url}
                       target="_blank"
                       rel="noreferrer"
-                      style={{ color: '#2563EB', fontWeight: 600, fontSize: 13, textDecoration: 'underline' }}
+                      style={{ color: 'var(--primary)', fontWeight: 600, fontSize: 13, textDecoration: 'underline' }}
                     >
                       📎 Download Your Submitted Attachment
                     </a>
@@ -459,18 +459,18 @@ export const StudentAssignments: React.FC<StudentAssignmentsProps> = ({ onNaviga
               </div>
             ) : (
               <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                <div style={{ fontSize: 14, fontWeight: 700, color: '#0F172A' }}>
+                <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)' }}>
                   Submit Your Response
                 </div>
 
                 {submitError && (
-                  <div style={{ padding: '10px 14px', borderRadius: 8, backgroundColor: '#FEE2E2', color: '#DC2626', fontSize: 13 }}>
+                  <div style={{ padding: '10px 14px', borderRadius: 8, backgroundColor: 'var(--error-soft)', color: 'var(--error)', fontSize: 13 }}>
                     {submitError}
                   </div>
                 )}
 
                 <div>
-                  <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: '#334155', marginBottom: 6 }}>
+                  <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: 'var(--text-secondary)', marginBottom: 6 }}>
                     Written Submission / Code / Solution
                   </label>
                   <textarea
@@ -483,7 +483,7 @@ export const StudentAssignments: React.FC<StudentAssignmentsProps> = ({ onNaviga
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: '#334155', marginBottom: 6 }}>
+                  <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: 'var(--text-secondary)', marginBottom: 6 }}>
                     Optional Attachment (PDF, DOC/DOCX, Images, Code)
                   </label>
                   <input
@@ -492,9 +492,9 @@ export const StudentAssignments: React.FC<StudentAssignmentsProps> = ({ onNaviga
                     disabled={uploadingFile}
                     style={{ fontSize: 13 }}
                   />
-                  {uploadingFile && <span style={{ fontSize: 12, color: '#2563EB', marginLeft: 8 }}>Uploading attachment…</span>}
+                  {uploadingFile && <span style={{ fontSize: 12, color: 'var(--primary)', marginLeft: 8 }}>Uploading attachment…</span>}
                   {fileUrl && (
-                    <div style={{ marginTop: 6, fontSize: 12, color: '#16A34A', fontWeight: 600 }}>
+                    <div style={{ marginTop: 6, fontSize: 12, color: 'var(--success)', fontWeight: 600 }}>
                       ✓ File attached: {fileUrl}
                     </div>
                   )}

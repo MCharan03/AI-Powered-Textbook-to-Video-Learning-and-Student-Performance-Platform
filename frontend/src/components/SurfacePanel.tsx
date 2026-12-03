@@ -24,22 +24,18 @@ export const SurfacePanel: React.FC<SurfacePanelProps> = ({
   actions,
 }) => {
   const baseStyle: React.CSSProperties = {
-    backgroundColor: 'var(--surface)',
-    border: '1px solid var(--border)',
-    borderRadius: 'var(--radius-lg, 8px)',
     boxShadow:
       elevation === 'level2'
         ? 'var(--shadow-lg)'
         : elevation === 'level1'
-        ? 'var(--shadow-sm)'
+        ? 'var(--shadow-md)'
         : 'none',
-    padding: '20px',
-    transition: 'background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease)',
+    padding: '22px',
     ...style,
   };
 
   return (
-    <div style={baseStyle} className={className}>
+    <div style={baseStyle} className={`glass-panel${className ? ` ${className}` : ''}`}>
       {(title || actions || subtitle) && (
         <div
           style={{

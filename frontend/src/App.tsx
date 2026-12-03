@@ -155,8 +155,9 @@ const MainLayout: React.FC = () => {
 
   if (loading) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#F8FAFC', color: '#64748B', fontSize: '14px' }}>
-        Loading platform environment...
+      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16, color: 'var(--text-secondary)', fontSize: '13.5px' }}>
+        <div className="adm-spinner" style={{ width: 26, height: 26, borderRadius: '50%', border: '2px solid var(--border)', borderTopColor: 'var(--primary)' }} />
+        Loading platform environment…
       </div>
     );
   }
@@ -172,44 +173,43 @@ const MainLayout: React.FC = () => {
   // Cross-application protection
   if (isAdminPortal && user.role !== 'admin') {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', backgroundColor: '#F8FAFC', color: '#0F172A', padding: '24px', textAlign: 'center' }}>
-        <h2 style={{ fontSize: '20px', color: '#DC2626', marginBottom: '8px' }}>Access Denied — Administrator Portal</h2>
-        <p style={{ color: '#64748B', maxWidth: '440px', lineHeight: 1.5, marginBottom: '20px' }}>
-          This portal is strictly restricted to institutional administrators. Student, Parent, and Teacher accounts belong on <strong>learn.veyoralabs.net</strong>.
-        </p>
-        <button
-          onClick={logout}
-          style={{ padding: '10px 18px', backgroundColor: '#2563EB', color: '#FFF', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 600 }}
-        >
-          Sign Out
-        </button>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
+        <div className="glass-strong" style={{ maxWidth: 460, padding: '36px 32px', textAlign: 'center' }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '28px', fontWeight: 500, letterSpacing: '-0.03em', color: 'var(--error)', marginBottom: '10px' }}>Access Denied — Administrator Portal</h2>
+          <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '24px', fontSize: '13.5px' }}>
+            This portal is strictly restricted to institutional administrators. Student, Parent, and Teacher accounts belong on <strong>learn.veyoralabs.net</strong>.
+          </p>
+          <button onClick={logout} className="lrn-btn lrn-btn-primary" style={{ padding: '10px 20px' }}>
+            Sign Out
+          </button>
+        </div>
       </div>
     );
   }
 
   if (!isAdminPortal && user.role === 'admin') {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', backgroundColor: '#0B0F19', color: '#F9FAFB', padding: '24px', textAlign: 'center' }}>
-        <h2 style={{ fontSize: '20px', color: '#A5B4FC', marginBottom: '8px' }}>Administrator Session Detected</h2>
-        <p style={{ color: '#94A3B8', maxWidth: '440px', lineHeight: 1.5, marginBottom: '20px' }}>
-          Administrator accounts are managed exclusively on <strong>admin.veyoralabs.net</strong>. Launch the operational console below to manage curriculum and review media.
-        </p>
-        <div style={{ display: 'flex', gap: '10px' }}>
-          <button
-            onClick={() => {
-              try { localStorage.setItem('active_portal', 'admin'); } catch {}
-              window.location.search = '?portal=admin';
-            }}
-            style={{ padding: '10px 18px', backgroundColor: '#6366F1', color: '#FFF', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 600 }}
-          >
-            Open Admin Console →
-          </button>
-          <button
-            onClick={logout}
-            style={{ padding: '10px 18px', backgroundColor: 'transparent', color: '#94A3B8', border: '1px solid #374151', borderRadius: '6px', cursor: 'pointer', fontWeight: 600 }}
-          >
-            Sign Out
-          </button>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
+        <div className="glass-strong" style={{ maxWidth: 480, padding: '36px 32px', textAlign: 'center' }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '28px', fontWeight: 500, letterSpacing: '-0.03em', color: 'var(--text)', marginBottom: '10px' }}>Administrator Session Detected</h2>
+          <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '24px', fontSize: '13.5px' }}>
+            Administrator accounts are managed exclusively on <strong>admin.veyoralabs.net</strong>. Launch the operational console below to manage curriculum and review media.
+          </p>
+          <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button
+              onClick={() => {
+                try { localStorage.setItem('active_portal', 'admin'); } catch {}
+                window.location.search = '?portal=admin';
+              }}
+              className="lrn-btn lrn-btn-primary"
+              style={{ padding: '10px 20px' }}
+            >
+              Open Admin Console →
+            </button>
+            <button onClick={logout} className="lrn-btn lrn-btn-secondary" style={{ padding: '10px 20px' }}>
+              Sign Out
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -408,8 +408,8 @@ const MainLayout: React.FC = () => {
 
       default:
         return (
-          <div style={{ padding: '32px', textAlign: 'center', color: 'var(--admin-text-secondary, #64748B)' }}>
-            <h3 style={{ color: 'var(--admin-text, #0F172A)' }}>Route not found</h3>
+          <div style={{ padding: '32px', textAlign: 'center', color: 'var(--text-secondary)' }}>
+            <h3 style={{ color: 'var(--text)' }}>Route not found</h3>
             <button
               onClick={() => handleNavigate(
                 user.role === 'admin'
@@ -418,7 +418,8 @@ const MainLayout: React.FC = () => {
                     ? 'parent-dashboard'
                     : (user.role === 'teacher' ? 'readonly-dashboard' : 'student-dashboard'))
               )}
-              style={{ marginTop: '12px', padding: '8px 16px', borderRadius: '6px', backgroundColor: '#2563EB', color: '#FFF', border: 'none', cursor: 'pointer', fontWeight: 600 }}
+              className="lrn-btn lrn-btn-primary"
+              style={{ marginTop: '12px', padding: '9px 18px' }}
             >
               Return to Dashboard
             </button>
@@ -429,7 +430,7 @@ const MainLayout: React.FC = () => {
 
   if (isAdminPortal) {
     return (
-      <div className="app-container" style={{ backgroundColor: 'var(--admin-bg)' }}>
+      <div className="app-container">
         <AdminSidebar
           currentRoute={route}
           onRouteChange={(r) => handleNavigate(r)}

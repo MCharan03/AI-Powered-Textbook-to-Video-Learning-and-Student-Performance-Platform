@@ -366,7 +366,7 @@ export const TeacherAssignments: React.FC = () => {
           </div>
           <div className="lrn-card" style={{ padding: '16px 20px' }}>
             <div style={{ fontSize: 10.5, fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '.04em' }}>To Be Graded</div>
-            <div style={{ fontSize: 26, fontWeight: 700, color: '#8B5CF6', marginTop: 4, fontVariantNumeric: 'tabular-nums' }}>{summary.to_be_graded}</div>
+            <div style={{ fontSize: 26, fontWeight: 700, color: 'var(--accent)', marginTop: 4, fontVariantNumeric: 'tabular-nums' }}>{summary.to_be_graded}</div>
             <div style={{ fontSize: 11.5, color: 'var(--text-secondary)', marginTop: 2 }}>Needs teacher evaluation</div>
           </div>
           <div className="lrn-card" style={{ padding: '16px 20px' }}>
@@ -401,7 +401,7 @@ export const TeacherAssignments: React.FC = () => {
           <div style={{ overflowX: 'auto', marginTop: 8 }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: 780 }}>
               <thead>
-                <tr style={{ borderBottom: '2px solid #E2E8F0', color: '#64748B', fontSize: 12, textTransform: 'uppercase' }}>
+                <tr style={{ borderBottom: '2px solid var(--border)', color: 'var(--text-secondary)', fontSize: 12, textTransform: 'uppercase' }}>
                   <th style={{ padding: '10px 12px' }}>Assignment</th>
                   <th style={{ padding: '10px 12px' }}>Curriculum</th>
                   <th style={{ padding: '10px 12px' }}>Due Date</th>
@@ -413,40 +413,40 @@ export const TeacherAssignments: React.FC = () => {
               </thead>
               <tbody>
                 {assignments.map(assign => (
-                  <tr key={assign.id} style={{ borderBottom: '1px solid #F1F5F9', fontSize: 13 }}>
+                  <tr key={assign.id} style={{ borderBottom: '1px solid var(--border-subtle)', fontSize: 13 }}>
                     <td style={{ padding: '12px' }}>
-                      <div style={{ fontWeight: 650, color: '#0F172A' }}>{assign.title}</div>
+                      <div style={{ fontWeight: 650, color: 'var(--text)' }}>{assign.title}</div>
                       <div style={{ ...mutedText, fontSize: 12, marginTop: 2, maxWidth: 280, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {assign.description}
                       </div>
                     </td>
                     <td style={{ padding: '12px' }}>
-                      <div style={{ fontWeight: 600, color: '#1E293B' }}>{assign.subject_name}</div>
+                      <div style={{ fontWeight: 600, color: 'var(--text)' }}>{assign.subject_name}</div>
                       <div style={{ ...mutedText, fontSize: 11 }}>
                         {assign.chapter_title} {assign.topic_title ? `· ${assign.topic_title}` : ''}
                       </div>
                     </td>
-                    <td style={{ padding: '12px', color: '#334155' }}>
+                    <td style={{ padding: '12px', color: 'var(--text-secondary)' }}>
                       {new Date(assign.due_date).toLocaleDateString(undefined, {
                         month: 'short',
                         day: 'numeric',
                         year: 'numeric',
                       })}
                     </td>
-                    <td style={{ padding: '12px', fontWeight: 600, color: '#0F172A' }}>
+                    <td style={{ padding: '12px', fontWeight: 600, color: 'var(--text)' }}>
                       {assign.total_points} pts
                     </td>
                     <td style={{ padding: '12px' }}>
-                      <span style={{ padding: '3px 8px', borderRadius: 999, backgroundColor: '#F1F5F9', color: '#475569', fontSize: 11, fontWeight: 600 }}>
+                      <span style={{ padding: '3px 8px', borderRadius: 999, backgroundColor: 'var(--surface-raised)', color: 'var(--text-secondary)', fontSize: 11, fontWeight: 600 }}>
                         {assign.assigned_students_count} students
                       </span>
                     </td>
                     <td style={{ padding: '12px' }}>
                       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                        <span style={{ padding: '3px 8px', borderRadius: 999, backgroundColor: '#E0F2FE', color: '#0369A1', fontSize: 11, fontWeight: 700 }}>
+                        <span style={{ padding: '3px 8px', borderRadius: 999, backgroundColor: 'var(--accent-soft)', color: 'var(--accent)', fontSize: 11, fontWeight: 700 }}>
                           {assign.submissions_count} submitted
                         </span>
-                        <span style={{ padding: '3px 8px', borderRadius: 999, backgroundColor: '#DCFCE7', color: '#15803D', fontSize: 11, fontWeight: 700 }}>
+                        <span style={{ padding: '3px 8px', borderRadius: 999, backgroundColor: 'var(--success-soft)', color: 'var(--success)', fontSize: 11, fontWeight: 700 }}>
                           {assign.graded_count} graded
                         </span>
                       </div>
@@ -481,30 +481,30 @@ export const TeacherAssignments: React.FC = () => {
       {/* CREATE ASSIGNMENT MODAL */}
       {showCreateModal && (
         <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, padding: 20 }}>
-          <div style={{ backgroundColor: '#FFFFFF', borderRadius: 16, width: '100%', maxWidth: 640, maxHeight: '90vh', overflowY: 'auto', padding: 28, boxShadow: '0 20px 25px -5px rgba(0,0,0,0.2)' }}>
+          <div style={{ backgroundColor: 'var(--surface-solid)', borderRadius: 16, width: '100%', maxWidth: 640, maxHeight: '90vh', overflowY: 'auto', padding: 28, boxShadow: '0 20px 25px -5px rgba(0,0,0,0.2)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
               <div>
-                <h2 style={{ fontSize: 20, fontWeight: 750, color: '#0F172A', margin: 0 }}>Create New Assignment</h2>
+                <h2 style={{ fontSize: 20, fontWeight: 750, color: 'var(--text)', margin: 0 }}>Create New Assignment</h2>
                 <p style={{ ...mutedText, margin: '4px 0 0' }}>Assign curriculum tasks to your assigned students</p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowCreateModal(false)}
-                style={{ background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: '#64748B' }}
+                style={{ background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: 'var(--text-secondary)' }}
               >
                 ✕
               </button>
             </div>
 
             {formError && (
-              <div style={{ padding: '10px 14px', borderRadius: 8, backgroundColor: '#FEE2E2', color: '#DC2626', fontSize: 13, marginBottom: 16 }}>
+              <div style={{ padding: '10px 14px', borderRadius: 8, backgroundColor: 'var(--error-soft)', color: 'var(--error)', fontSize: 13, marginBottom: 16 }}>
                 {formError}
               </div>
             )}
 
             <form onSubmit={handleCreateAssignment} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <div>
-                <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: '#334155', marginBottom: 6 }}>
+                <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: 'var(--text-secondary)', marginBottom: 6 }}>
                   Assignment Title *
                 </label>
                 <input
@@ -520,7 +520,7 @@ export const TeacherAssignments: React.FC = () => {
               {/* Subject -> Chapter -> Topic hierarchy */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: '#334155', marginBottom: 6 }}>
+                  <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: 'var(--text-secondary)', marginBottom: 6 }}>
                     Subject *
                   </label>
                   <select
@@ -537,7 +537,7 @@ export const TeacherAssignments: React.FC = () => {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: '#334155', marginBottom: 6 }}>
+                  <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: 'var(--text-secondary)', marginBottom: 6 }}>
                     Chapter *
                   </label>
                   <select
@@ -555,7 +555,7 @@ export const TeacherAssignments: React.FC = () => {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: '#334155', marginBottom: 6 }}>
+                  <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: 'var(--text-secondary)', marginBottom: 6 }}>
                     Topic (Optional)
                   </label>
                   <select
@@ -573,7 +573,7 @@ export const TeacherAssignments: React.FC = () => {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: '#334155', marginBottom: 6 }}>
+                <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: 'var(--text-secondary)', marginBottom: 6 }}>
                   Description / Instructions *
                 </label>
                 <textarea
@@ -588,7 +588,7 @@ export const TeacherAssignments: React.FC = () => {
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: '#334155', marginBottom: 6 }}>
+                  <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: 'var(--text-secondary)', marginBottom: 6 }}>
                     Due Date *
                   </label>
                   <input
@@ -600,7 +600,7 @@ export const TeacherAssignments: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: '#334155', marginBottom: 6 }}>
+                  <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: 'var(--text-secondary)', marginBottom: 6 }}>
                     Total Points
                   </label>
                   <input
@@ -617,24 +617,24 @@ export const TeacherAssignments: React.FC = () => {
               {/* Student Selection (Strictly assigned teacher_students) */}
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                  <label style={{ fontSize: 13, fontWeight: 650, color: '#334155' }}>
+                  <label style={{ fontSize: 13, fontWeight: 650, color: 'var(--text-secondary)' }}>
                     Assign To Students ({selectedStudentIds.length} of {assignedStudents.length} selected) *
                   </label>
                   <button
                     type="button"
                     onClick={handleSelectAllStudents}
-                    style={{ background: 'none', border: 'none', color: '#2563EB', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
+                    style={{ background: 'none', border: 'none', color: 'var(--primary)', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
                   >
                     {selectedStudentIds.length === assignedStudents.length ? 'Deselect All' : 'Select All'}
                   </button>
                 </div>
 
                 {assignedStudents.length === 0 ? (
-                  <p style={{ ...mutedText, margin: 0, padding: 12, backgroundColor: '#F8FAFC', borderRadius: 8 }}>
+                  <p style={{ ...mutedText, margin: 0, padding: 12, backgroundColor: 'var(--surface-raised)', borderRadius: 8 }}>
                     No students currently assigned to your teacher account. Contact your administrator to connect students.
                   </p>
                 ) : (
-                  <div style={{ maxHeight: 180, overflowY: 'auto', border: '1px solid #CBD5E1', borderRadius: 8, padding: '8px 12px', display: 'flex', flexDirection: 'column', gap: 6, backgroundColor: '#F8FAFC' }}>
+                  <div style={{ maxHeight: 180, overflowY: 'auto', border: '1px solid var(--border)', borderRadius: 8, padding: '8px 12px', display: 'flex', flexDirection: 'column', gap: 6, backgroundColor: 'var(--surface-raised)' }}>
                     {assignedStudents.map(student => (
                       <label
                         key={student.id}
@@ -645,8 +645,8 @@ export const TeacherAssignments: React.FC = () => {
                           checked={selectedStudentIds.includes(student.id)}
                           onChange={() => handleToggleStudent(student.id)}
                         />
-                        <span style={{ fontSize: 13, fontWeight: 600, color: '#0F172A' }}>{student.name}</span>
-                        <span style={{ fontSize: 11, color: '#64748B' }}>({student.student_id}{student.class_name ? ` · Class ${student.class_name}` : ''})</span>
+                        <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)' }}>{student.name}</span>
+                        <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>({student.student_id}{student.class_name ? ` · Class ${student.class_name}` : ''})</span>
                       </label>
                     ))}
                   </div>
@@ -677,13 +677,13 @@ export const TeacherAssignments: React.FC = () => {
       {/* SUBMISSIONS & GRADING MODAL */}
       {showSubmissionsModal && activeAssignment && (
         <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, padding: 20 }}>
-          <div style={{ backgroundColor: '#FFFFFF', borderRadius: 16, width: '100%', maxWidth: 900, maxHeight: '90vh', overflowY: 'auto', padding: 28, boxShadow: '0 20px 25px -5px rgba(0,0,0,0.2)' }}>
+          <div style={{ backgroundColor: 'var(--surface-solid)', borderRadius: 16, width: '100%', maxWidth: 900, maxHeight: '90vh', overflowY: 'auto', padding: 28, boxShadow: '0 20px 25px -5px rgba(0,0,0,0.2)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
               <div>
-                <span style={{ fontSize: 11, fontWeight: 700, color: '#2563EB', textTransform: 'uppercase' }}>
+                <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--primary)', textTransform: 'uppercase' }}>
                   {activeAssignment.subject_name} · {activeAssignment.chapter_title}
                 </span>
-                <h2 style={{ fontSize: 22, fontWeight: 750, color: '#0F172A', margin: '4px 0 0' }}>
+                <h2 style={{ fontSize: 22, fontWeight: 750, color: 'var(--text)', margin: '4px 0 0' }}>
                   {activeAssignment.title}
                 </h2>
                 <p style={{ ...mutedText, margin: '4px 0 0' }}>
@@ -693,14 +693,14 @@ export const TeacherAssignments: React.FC = () => {
               <button
                 type="button"
                 onClick={() => { setShowSubmissionsModal(false); setGradingSubmission(null); }}
-                style={{ background: 'none', border: 'none', fontSize: 22, cursor: 'pointer', color: '#64748B' }}
+                style={{ background: 'none', border: 'none', fontSize: 22, cursor: 'pointer', color: 'var(--text-secondary)' }}
               >
                 ✕
               </button>
             </div>
 
             {/* Instruction Callout */}
-            <div style={{ padding: '12px 16px', borderRadius: 8, backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', marginBottom: 20, fontSize: 13, color: '#334155' }}>
+            <div style={{ padding: '12px 16px', borderRadius: 8, backgroundColor: 'var(--surface-raised)', border: '1px solid var(--border)', marginBottom: 20, fontSize: 13, color: 'var(--text-secondary)' }}>
               <strong>Instructions:</strong> {activeAssignment.description}
             </div>
 
@@ -708,7 +708,7 @@ export const TeacherAssignments: React.FC = () => {
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: 640 }}>
                 <thead>
-                  <tr style={{ borderBottom: '2px solid #E2E8F0', color: '#64748B', fontSize: 12, textTransform: 'uppercase' }}>
+                  <tr style={{ borderBottom: '2px solid var(--border)', color: 'var(--text-secondary)', fontSize: 12, textTransform: 'uppercase' }}>
                     <th style={{ padding: '8px 12px' }}>Student</th>
                     <th style={{ padding: '8px 12px' }}>Status</th>
                     <th style={{ padding: '8px 12px' }}>Submitted At</th>
@@ -721,23 +721,23 @@ export const TeacherAssignments: React.FC = () => {
                   {activeAssignment.submissions.map(sub => {
                     const badge = getStatusBadge(sub.status);
                     return (
-                      <tr key={sub.student_id} style={{ borderBottom: '1px solid #F1F5F9', fontSize: 13 }}>
+                      <tr key={sub.student_id} style={{ borderBottom: '1px solid var(--border-subtle)', fontSize: 13 }}>
                         <td style={{ padding: '12px' }}>
-                          <div style={{ fontWeight: 650, color: '#0F172A' }}>{sub.student_name}</div>
-                          <div style={{ fontSize: 11, color: '#64748B' }}>{sub.student_code}</div>
+                          <div style={{ fontWeight: 650, color: 'var(--text)' }}>{sub.student_name}</div>
+                          <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>{sub.student_code}</div>
                         </td>
                         <td style={{ padding: '12px' }}>
                           <span style={{ padding: '3px 8px', borderRadius: 999, backgroundColor: badge.bg, color: badge.text, fontSize: 11, fontWeight: 700 }}>
                             {badge.label}
                           </span>
                         </td>
-                        <td style={{ padding: '12px', color: '#64748B' }}>
+                        <td style={{ padding: '12px', color: 'var(--text-secondary)' }}>
                           {sub.submitted_at ? new Date(sub.submitted_at).toLocaleString() : '—'}
                         </td>
-                        <td style={{ padding: '12px', fontWeight: 650, color: '#0F172A' }}>
+                        <td style={{ padding: '12px', fontWeight: 650, color: 'var(--text)' }}>
                           {sub.score !== null && sub.score !== undefined ? `${sub.score} / ${sub.max_score}` : '—'}
                         </td>
-                        <td style={{ padding: '12px', color: '#475569', maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        <td style={{ padding: '12px', color: 'var(--text-secondary)', maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {sub.feedback || '—'}
                         </td>
                         <td style={{ padding: '12px', textAlign: 'right' }}>
@@ -758,18 +758,18 @@ export const TeacherAssignments: React.FC = () => {
 
             {/* GRADING INLINE / SUB-MODAL */}
             {gradingSubmission && (
-              <div style={{ marginTop: 24, padding: 20, borderRadius: 12, backgroundColor: '#F0FDF4', border: '1px solid #BBF7D0' }}>
-                <h3 style={{ fontSize: 16, fontWeight: 700, color: '#166534', margin: '0 0 12px' }}>
+              <div style={{ marginTop: 24, padding: 20, borderRadius: 12, backgroundColor: 'var(--success-soft)', border: '1px solid rgba(44, 122, 88, 0.28)' }}>
+                <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--success)', margin: '0 0 12px' }}>
                   Grade Submission: {gradingSubmission.student_name} ({gradingSubmission.student_code})
                 </h3>
 
                 {/* Student Submission Content */}
-                <div style={{ marginBottom: 16, backgroundColor: '#FFFFFF', padding: 14, borderRadius: 8, border: '1px solid #E2E8F0' }}>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: '#64748B', textTransform: 'uppercase', marginBottom: 4 }}>
+                <div style={{ marginBottom: 16, backgroundColor: 'var(--surface-solid)', padding: 14, borderRadius: 8, border: '1px solid var(--border)' }}>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: 4 }}>
                     Student Submission Text
                   </div>
-                  <div style={{ fontSize: 14, color: '#0F172A', whiteSpace: 'pre-wrap' }}>
-                    {gradingSubmission.submission_text || <span style={{ color: '#94A3B8' }}>No text submission provided.</span>}
+                  <div style={{ fontSize: 14, color: 'var(--text)', whiteSpace: 'pre-wrap' }}>
+                    {gradingSubmission.submission_text || <span style={{ color: 'var(--text-muted)' }}>No text submission provided.</span>}
                   </div>
                   {gradingSubmission.file_url && (
                     <div style={{ marginTop: 10 }}>
@@ -777,7 +777,7 @@ export const TeacherAssignments: React.FC = () => {
                         href={gradingSubmission.file_url}
                         target="_blank"
                         rel="noreferrer"
-                        style={{ color: '#2563EB', fontWeight: 600, fontSize: 13, textDecoration: 'underline' }}
+                        style={{ color: 'var(--primary)', fontWeight: 600, fontSize: 13, textDecoration: 'underline' }}
                       >
                         📎 View Submitted Attachment
                       </a>
@@ -788,7 +788,7 @@ export const TeacherAssignments: React.FC = () => {
                 <form onSubmit={handleSaveGrade} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                   <div style={{ display: 'grid', gridTemplateColumns: '160px 1fr', gap: 12 }}>
                     <div>
-                      <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: '#166534', marginBottom: 4 }}>
+                      <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: 'var(--success)', marginBottom: 4 }}>
                         Score (max {activeAssignment.total_points}) *
                       </label>
                       <input
@@ -804,7 +804,7 @@ export const TeacherAssignments: React.FC = () => {
                       />
                     </div>
                     <div>
-                      <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: '#166534', marginBottom: 4 }}>
+                      <label style={{ display: 'block', fontSize: 13, fontWeight: 650, color: 'var(--success)', marginBottom: 4 }}>
                         Teacher Feedback
                       </label>
                       <input
@@ -828,7 +828,7 @@ export const TeacherAssignments: React.FC = () => {
                     <button
                       type="submit"
                       disabled={actionLoading}
-                      style={{ ...primaryButton, backgroundColor: '#16A34A' }}
+                      style={{ ...primaryButton, backgroundColor: 'var(--success)' }}
                     >
                       {actionLoading ? 'Saving…' : 'Submit Grade & Feedback'}
                     </button>
